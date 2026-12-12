@@ -1,0 +1,46 @@
+
+name: Daily YouTube Research
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  daily-research:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create daily research task
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+
+          gh issue create \
+            --title "YouTube Daily Research - $DATE" \
+            --body "## Daily Creator Tasks
+
+          ### Echoes of Harsh
+          - Research Hindi music trends
+          - Find original song ideas
+          - Review titles and thumbnails
+
+          ### WonderWild
+          - Research wildlife and ocean trends
+          - Find educational Shorts ideas
+          - Study successful video hooks
+
+          ### RAAZNAMA
+          - Research history and mystery topics
+          - Find interesting untold stories
+          - Prepare Hindi Shorts ideas
+
+          ### Final checks
+          - Prepare scripts
+          - Review SEO
+          - Review video concepts
+          - Require creator approval before publishing."
